@@ -20,10 +20,10 @@ Copy-Item .env.example .env
 New-Item -ItemType File database/database.sqlite
 php artisan key:generate
 php artisan migrate --seed
-php artisan serve
+.\serve.cmd
 ```
 
-Откройте `http://127.0.0.1:8000`. Таблица SQLite и файл `.env` не публикуются в Git.
+Команда `serve.cmd` включает SQLite для PHP, запущенного из терминала PhpStorm. Откройте `http://127.0.0.1:8000`. Таблица SQLite и файл `.env` не публикуются в Git. На Linux и macOS, где `pdo_sqlite` уже включён в PHP, запускайте `php artisan serve`.
 
 Для проверок: `php artisan test`.
 
